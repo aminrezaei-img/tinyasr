@@ -22,9 +22,7 @@ Use the Rust target of each platform you ship (`aarch64-apple-ios`, `armv7-linux
 
 ## 2. Get the models
 
-The list of all downloadable files is at:
-
-**https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models.json**
+For this edition use the fork's [models.json](models.json), which exposes only English (`en`), Persian (`fa`) and the three helper models. The same compressed files are included in `models/` and can be unpacked locally. The upstream Hugging Face manifest is multilingual and should not be used unfiltered for this edition.
 
 ```json
 { "languages": ["hi", "hi-Deva", "mr", "mr-Deva", "ur"], "model": "https://…/hi-mr-ur.tzf.gz", "version": 10 }
@@ -106,7 +104,7 @@ Don't detect among all the languages: the fewer the candidates, the fewer the mi
 4. main language of the account's country
 5. languages the user downloaded by hand
 
-Keep only those in `resolve()`. Don't add a language just because it shares a file with another: a user with English and Russian keyboards shouldn't get Ukrainian because of `en-ru-uk`. If only one is left, skip detection.
+For this edition, keep only `en` and `fa` in `resolve()`. Don't add a language just because it shares a file with another: a user with English and Russian keyboards shouldn't get Ukrainian because of `en-ru-uk`. If only one is left, skip detection.
 
 This list is for the user's own speech. For someone else's (voice messages, calls) the user's keyboards say little: use the chat's languages if you know them, else all the downloaded ones.
 
